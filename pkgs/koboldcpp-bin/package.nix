@@ -6,10 +6,10 @@
   libxcb,
 }:
 let
-  version = "1.125.1";
+  version = "1.126.2";
   src = fetchurl {
     url = "https://github.com/LostRuins/koboldcpp/releases/download/v${version}/koboldcpp-linux-x64";
-    hash = "sha256:c66ae0106673c7d9c41bafcc92c95bc5a6256709e9d853e5e2255bf536c1b069";
+    hash = "sha256:13c5fc9bb3b389a1b6faf390a08c8c6eb7447e161b02b00161919dbfebdd654d";
   };
   exe = runCommand "koboldcpp-${version}-exe" { } ''
     install -Dm755 ${src} $out/bin/koboldcpp
