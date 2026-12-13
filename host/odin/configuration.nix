@@ -165,6 +165,11 @@
     openFirewall = false;
   };
 
+  services.radarr = {
+    enable = true;
+    openFirewall = false;
+  };
+
   services.suwayomi-server = {
     enable = true;
     settings.server.port = 4567;
@@ -174,9 +179,14 @@
   users.users.whisparr.extraGroups = [ "media" ];
   users.users.sabnzbd.extraGroups = [ "media" ];
   users.users.sonarr.extraGroups = [ "media" ];
+  users.users.radarr.extraGroups = [ "media" ];
   systemd.services.whisparr.unitConfig.RequiresMountsFor = [ "/mnt/media" ];
   systemd.services.whisparr.serviceConfig.ReadWritePaths = [ "/mnt/media" ];
   systemd.services.sonarr = {
+    unitConfig.RequiresMountsFor = [ "/mnt/sharkoon" ];
+    serviceConfig.ReadWritePaths = [ "/mnt/sharkoon" ];
+  };
+  systemd.services.radarr = {
     unitConfig.RequiresMountsFor = [ "/mnt/sharkoon" ];
     serviceConfig.ReadWritePaths = [ "/mnt/sharkoon" ];
   };
