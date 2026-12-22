@@ -6,7 +6,7 @@
   libxcb,
 }:
 let
-  version = "1.126.2";
+  version = "1.127";
   src = fetchurl {
     url = "https://github.com/LostRuins/koboldcpp/releases/download/v${version}/koboldcpp-linux-x64";
     hash = "sha256:13c5fc9bb3b389a1b6faf390a08c8c6eb7447e161b02b00161919dbfebdd654d";
