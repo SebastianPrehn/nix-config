@@ -170,6 +170,11 @@
     openFirewall = false;
   };
 
+  services.jellyfin = {
+    enable = true;
+    openFirewall = false;
+  };
+
   services.suwayomi-server = {
     enable = true;
     settings.server.port = 4567;
@@ -180,6 +185,7 @@
   users.users.sabnzbd.extraGroups = [ "media" ];
   users.users.sonarr.extraGroups = [ "media" ];
   users.users.radarr.extraGroups = [ "media" ];
+  users.users.jellyfin.extraGroups = [ "media" ];
   systemd.services.whisparr.unitConfig.RequiresMountsFor = [ "/mnt/media" ];
   systemd.services.whisparr.serviceConfig.ReadWritePaths = [ "/mnt/media" ];
   systemd.services.sonarr = {
@@ -190,7 +196,12 @@
     unitConfig.RequiresMountsFor = [ "/mnt/sharkoon" ];
     serviceConfig.ReadWritePaths = [ "/mnt/sharkoon" ];
   };
-
+  systemd.services.jellyfin = {
+    unitConfig.RequiresMountsFor = [
+      "/mnt/sharkoon"
+      "/mnt/media"
+    ];
+  };
   systemd.tmpfiles.rules = [
     "d /var/lib/sabnzbd/Downloads            0755 sabnzbd sabnzbd - -"
     "d /var/lib/sabnzbd/Downloads/incomplete 0700 sabnzbd sabnzbd - -"
