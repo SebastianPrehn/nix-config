@@ -137,6 +137,7 @@
     librewolf
     networkmanagerapplet
     dig
+    ffmpeg
   ];
 
   services.ollama = {
