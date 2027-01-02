@@ -149,6 +149,7 @@
     enable = true;
     openFirewall = false;
     allowConfigWrite = true;
+    group = "media";
   };
 
   services.prowlarr = {
